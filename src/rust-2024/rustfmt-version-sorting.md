@@ -31,11 +31,19 @@ use std::io::{self, Read, Write, stdout};
 use std::num::{NonZeroU8, NonZeroU16, NonZeroU32, NonZeroU64};
 ```
 
+The change also affects names without digits. In the `std::io` example,
+`stdout` used to come before `Read` and `Write`. With the 2024 style edition,
+the uppercase `R` and `W` sort before the lowercase `s`, so `stdout` moves
+to the end of the group.
+
 [Rust Style Guide]: ../../style-guide/index.html
 [sorting]: ../../style-guide/index.html#sorting
 
 ## Migration
 
 The change can be applied automatically by running `cargo fmt` or `rustfmt` with the 2024 Edition. See the [Style edition] chapter for more information on migrating and how style editions work.
+
+To keep imports in the order you wrote them, set `reorder_imports = false`
+in `rustfmt.toml`. This disables automatic import sorting altogether.
 
 [Style edition]: rustfmt-style-edition.md
