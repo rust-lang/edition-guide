@@ -61,3 +61,13 @@ edition = "2015"
 
 [dependencies]
 ```
+
+## Compiling without Cargo
+
+When you invoke `rustc` directly, it defaults to the 2015 edition, even if
+there is a `Cargo.toml` nearby. For example, to compile a standalone file
+that uses `async fn`, select the 2018 edition or later with `--edition`:
+
+```console
+$ rustc --edition=2018 main.rs
+```
